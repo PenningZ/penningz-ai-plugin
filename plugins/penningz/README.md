@@ -23,7 +23,14 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 ## Getting started
 
 1. You need a Penningz account and a group: [penningz.nl](https://www.penningz.nl).
-2. Install this plugin (in Claude Code: `/plugin install penningz --marketplace PenningZ/penningz-ai-plugin`) and connect the Penningz connector when Claude asks. You sign in with your Penningz account and approve access.
+2. Install this plugin and connect the Penningz connector when Claude asks. You sign in with your Penningz account and approve access. In Claude Code:
+
+   ```
+   /plugin marketplace add PenningZ/penningz-ai-plugin
+   /plugin install penningz@penningz
+   ```
+
+   Other apps and the connector on its own: [Connect PenningZ](../../README.md#connect-penningz).
 3. Ask something like "Wat sta ik?" or "Verdeel de boodschappen van deze week over het huis".
 
 Claude can read your groups. It can only change things (divide transactions, categories, activities, expense claims) when you are a treasurer and your group allows changes through connected apps in its settings. Claude never transfers money and never sees IBANs or e-mail addresses of other members. Every change is logged in Penningz.

@@ -1,6 +1,105 @@
-# Penningz AI plugin
+# PenningZ AI plugin
 
-The official Penningz plugin for Claude and ChatGPT. [Penningz](https://www.penningz.nl) is the shared bookkeeping app for Dutch student groups and clubs. This repository holds the skills that teach an AI assistant how a treasurer works in Penningz, on top of the Penningz connector at `https://www.penningz.nl/mcp`.
+The official PenningZ plugin for Claude and ChatGPT. [PenningZ](https://www.penningz.nl) is the shared bookkeeping app for Dutch student groups and clubs. This repository holds the skills that teach an AI assistant how a treasurer works in PenningZ, on top of the PenningZ MCP server at `https://www.penningz.nl/mcp`.
+
+- **MCP server reference** (endpoint, sign-in, access, every tool): [docs/mcp-server.md](docs/mcp-server.md)
+- **The plugin** (skills and commands): [plugins/penningz](plugins/penningz/README.md)
+- **For agents:** [www.penningz.nl/llms.txt](https://www.penningz.nl/llms.txt)
+
+## Connect PenningZ
+
+You need a PenningZ account and a group. Sign up at [penningz.nl/registreren](https://www.penningz.nl/registreren). The first 30 days are free.
+
+Every client uses the same server URL:
+
+```
+https://www.penningz.nl/mcp
+```
+
+Use the `www` host: the apex redirect drops the `Authorization` header. After you add the server, the client opens penningz.nl. Sign in with your PenningZ account and approve the client.
+
+| Client | Status |
+|---|---|
+| Claude (web, desktop, mobile) | Works |
+| Claude Code | Works |
+| ChatGPT | Works, still being tested |
+| Codex CLI, Gemini CLI and other local clients | Should work: they sign in through a localhost redirect, which the server accepts. Not tested end to end by us yet. |
+
+### Claude (web, desktop, mobile)
+
+[Add PenningZ to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Penningz&connectorUrl=https%3A%2F%2Fwww.penningz.nl%2Fmcp) opens the "add custom connector" dialog with the name and URL filled in. Click **Add**, then **Connect** next to Penningz. It works with a free Claude account, and the connector then also works in the Claude mobile app.
+
+To add the plugin's skills too, before it is listed in the Claude directory: zip `plugins/penningz` and upload it under **Customize > Plugins**.
+
+### Claude Code
+
+The plugin, with the connector, skills and slash commands:
+
+```
+/plugin marketplace add PenningZ/penningz-ai-plugin
+/plugin install penningz@penningz
+```
+
+Only the connector:
+
+```bash
+claude mcp add --transport http --scope user penningz https://www.penningz.nl/mcp
+```
+
+Then run `/mcp` in Claude Code, pick `penningz` and sign in in the browser.
+
+### ChatGPT
+
+1. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+** and then **Add custom MCP server**.
+2. Name it `Penningz` and enter the server URL above as **Server URL**.
+3. Choose **OAuth** as authentication. ChatGPT registers itself; no client id is needed.
+4. Confirm with **I understand and want to continue**, then **Create as a plugin**.
+5. Install the plugin, start a new chat, type `@` and pick Penningz. Sign in when ChatGPT asks.
+
+Custom MCP servers depend on your ChatGPT plan and workspace settings. See OpenAI's [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461).
+
+### Codex
+
+```bash
+codex mcp add penningz --url https://www.penningz.nl/mcp
+codex mcp login penningz
+```
+
+Or add it to `~/.codex/config.toml` and then run `codex mcp login penningz`:
+
+```toml
+[mcp_servers.penningz]
+url = "https://www.penningz.nl/mcp"
+```
+
+### Gemini CLI
+
+```bash
+gemini mcp add --transport http --scope user penningz https://www.penningz.nl/mcp
+```
+
+Then run `/mcp auth penningz` in Gemini CLI.
+
+### Other MCP clients
+
+Add a remote server with Streamable HTTP transport and OAuth (dynamic client registration). Most clients take a JSON entry like this one. The key for the URL differs per client, so check its docs:
+
+```json
+{
+  "mcpServers": {
+    "penningz": {
+      "type": "http",
+      "url": "https://www.penningz.nl/mcp"
+    }
+  }
+}
+```
+
+Signing in works when the client's OAuth redirect is a localhost address. Clients that send the user back to their own website or to an app scheme are refused for now ([why](docs/mcp-server.md#signing-in)). Mail info@penningz.nl if you want yours added.
+
+## What your AI can and cannot do
+
+It reads the groups you are a member of. It changes things (divide transactions, categories, activities, expense claims) only when you are a treasurer and your group allows changes through connected apps in its settings. It never transfers money and never sees IBANs or e-mail addresses. Every change is logged in PenningZ. Details: [What a token can reach](docs/mcp-server.md#what-a-token-can-reach).
 
 ## Layout
 
@@ -8,18 +107,13 @@ The official Penningz plugin for Claude and ChatGPT. [Penningz](https://www.penn
 .claude-plugin/marketplace.json   This repo is also a Claude Code marketplace
 plugins/penningz/                 The Claude plugin (submitted to the Claude directory)
   .claude-plugin/plugin.json
-  .mcp.json                       Points at the Penningz connector
+  .mcp.json                       Points at the PenningZ MCP server
   skills/                         Treasurer workflows, shared with ChatGPT
   commands/                       Slash commands
 chatgpt/                          ChatGPT manifest, mcp.json and icons
 scripts/build-chatgpt.sh          Builds dist/penningz-chatgpt.zip from chatgpt/ + the shared skills
+docs/mcp-server.md                The MCP server reference
 ```
-
-## Install
-
-- **Claude (web, desktop, mobile):** from the Claude directory once it is listed. Before that: zip `plugins/penningz` and upload it under Customize > Plugins.
-- **Claude Code:** `/plugin install penningz --marketplace PenningZ/penningz-ai-plugin`.
-- **ChatGPT:** from the ChatGPT directory once it is listed.
 
 ## Develop
 
@@ -29,7 +123,7 @@ claude --plugin-dir ./plugins/penningz      # try it in Claude Code
 ./scripts/build-chatgpt.sh                  # ChatGPT ZIP in dist/
 ```
 
-Raise `version` in both `plugins/penningz/.claude-plugin/plugin.json` and `chatgpt/plugin.json` on every release; the build script refuses a mismatch. Skills name the connector's tools exactly, so a renamed tool needs a skill change in the same release.
+Raise `version` in both `plugins/penningz/.claude-plugin/plugin.json` and `chatgpt/plugin.json` on every release; the build script refuses a mismatch. Skills name the server's tools exactly, so a renamed tool needs a skill change in the same release, and an added or renamed tool also updates [docs/mcp-server.md](docs/mcp-server.md).
 
 ## License
 
