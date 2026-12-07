@@ -56,7 +56,7 @@ Then run `/mcp` in Claude Code, pick `penningz` and sign in in the browser.
 4. Confirm with **I understand and want to continue**, then **Create as a plugin**.
 5. Install the plugin, start a new chat, type `@` and pick Penningz. Sign in when ChatGPT asks.
 
-Custom MCP servers depend on your ChatGPT plan and workspace settings. See OpenAI's [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461).
+OpenAI allows custom MCP servers on Business, Enterprise and Edu, on the web only; on Pro they can only read. In a Business workspace an admin adds the plugin. Developer mode is not needed. See OpenAI's [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461).
 
 ### Codex
 
