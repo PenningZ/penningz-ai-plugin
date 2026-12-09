@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "nl.penningz/penningz",
+  "title": "PenningZ",
+  "description": "Shared finances for Dutch student groups: member balances, cost splits, savings and expense claims.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/PenningZ/penningz-ai-plugin/blob/main/docs/mcp-server.md",
+  "repository": {
+    "url": "https://github.com/PenningZ/penningz-ai-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.penningz.nl/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.penningz.nl/mcp"
+    }
+  ]
+}
