@@ -21,7 +21,7 @@ Group type and association cannot be changed afterwards (only Penningz support c
     - At Virgiel (Delft), association `virgiel`: the Virgiel borrel account can be linked in Penningz afterwards.
   - **Huis**: a student house. Fixed price. Usually no association. Comes with turflijsten (tally lists for drinks and groceries).
   - **Commissie**: a committee or board, usually within an association. Fixed price.
-  - **Dispuut**: not set up through a chat yet. An independent dispuut (its own vereniging, 20 to 100 members) gets its own price soon. Point them to penningz.nl/contact. Never create a dispuut as a jaarclub, huis or commissie.
+  - **Dispuut**: not set up through a chat yet. An independent dispuut (its own vereniging, 20 to 100 members) gets its own price soon. Point them to the contact page in the Penningz app. Never create a dispuut as a jaarclub, huis or commissie.
 - **Name** of the group.
 - **Association**: for a jaarclub or commissie, which one (create_group lists them when the answer matches none). "None" is a valid answer.
 - **Number of members**, for a jaarclub: the subscription counts members. It can be changed in the checkout and later.
