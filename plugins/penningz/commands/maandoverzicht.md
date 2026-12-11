@@ -3,7 +3,7 @@ description: Monthly overview of a Penningz group (maandoverzicht)
 argument-hint: "[month, e.g. oktober] [group name]"
 ---
 
-Make a monthly overview of my Penningz group for: $ARGUMENTS. Without a month, use the previous calendar month.
+Make a monthly overview of my Penningz group, for the month and group I named if I named them. Without a month, use the previous calendar month.
 
 1. Call `list_groups`; ask which group if it isn't clear.
 2. `summarize_transactions` with `groupBy: "category"` and `from`/`to` for that month: income and expenses per category.
