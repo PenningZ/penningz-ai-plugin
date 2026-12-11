@@ -2,7 +2,7 @@
 
 Penningz is the shared bookkeeping app for Dutch student groups and clubs: jaarclubs, disputen, studentenhuizen and commissies. The group's bank account is linked, every transaction is divided over the members, and everyone sees what they owe.
 
-This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz. It uses the Penningz connector (`https://www.penningz.nl/mcp`) and adds workflows on top of its tools.
+This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz. It uses the Penningz connector and adds workflows on top of its tools.
 
 ## Skills
 
@@ -22,25 +22,11 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 
 ## Getting started
 
-1. You need a Penningz account and a group: [penningz.nl](https://www.penningz.nl).
-2. Install this plugin and connect the Penningz connector when Claude asks. You sign in with your Penningz account and approve access. In Claude Code:
-
-   ```
-   /plugin marketplace add PenningZ/penningz-ai-plugin
-   /plugin install penningz@penningz
-   ```
-
-   Other apps and the connector on its own: [Connect PenningZ](../../README.md#connect-penningz).
-3. Ask something like "Wat sta ik?" or "Verdeel de boodschappen van deze week over het huis".
+You need a Penningz account and a group. Connect the Penningz connector when Claude asks: you sign in with your Penningz account and approve access. Then ask something like "Wat sta ik?" or "Verdeel de boodschappen van deze week over het huis". How to connect other apps is in the README at the root of this repository.
 
 Claude can read your groups. It can only change things (divide transactions, categories, activities, expense claims) when you are a treasurer and your group allows changes through connected apps in its settings. Claude never transfers money and never sees IBANs or e-mail addresses of other members. Every change is logged in Penningz.
 
-## Privacy and support
-
-- Privacy policy: [penningz.nl/privacy](https://www.penningz.nl/privacy)
-- Terms: [penningz.nl/tos](https://www.penningz.nl/tos)
-- How it works: [penningz.nl/ai-assistent](https://www.penningz.nl/ai-assistent)
-- Support: [penningz.nl/contact](https://www.penningz.nl/contact)
+The privacy policy, terms and support contact are linked from the plugin's homepage.
 
 ## License
 

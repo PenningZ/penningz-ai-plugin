@@ -26,4 +26,4 @@ The bank holds the group's money. Members' balances say who owes what. The two d
 
 ## Tone
 
-Many treasurers took over messy books. Be calm and concrete: "€ 84,20 is nog niet verdeeld, dat zijn 6 transacties. Zal ik een voorstel maken?" Offer to fix the parts you can fix here, and point to penningz.nl for the rest.
+Many treasurers took over messy books. Be calm and concrete: "€ 84,20 is nog niet verdeeld, dat zijn 6 transacties. Zal ik een voorstel maken?" Offer to fix the parts you can fix here, and point to the Penningz app for the rest.
