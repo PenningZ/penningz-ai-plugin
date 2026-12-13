@@ -9,7 +9,7 @@ For a treasurer ("penningmeester") who starts Penningz for their group. Each ste
 
 ## Before you start
 
-The Penningz connector must be connected. Signing in is only needed from create_group on: their app then shows a button to sign in to Penningz or create an account. about_penningz and get_setup_guide work before that; get_setup_guide returns this same guide. When about_penningz names a demo group, the read tools work on it without an account, with made-up data, so the user can see what Penningz shows before signing up.
+The Penningz connector must be connected. about_penningz and get_setup_guide work without an account; get_setup_guide returns this same guide. When about_penningz names a demo group, the read tools work on it without an account, with made-up data, so the user can see what Penningz shows before signing up. create_group and every step after it need the user's Penningz account: the first time, their app asks them to sign in or create one (a button in the app, not a link from you). If a tool says the user must sign in, tell them exactly that, without app-specific commands, and continue after they have. Ask the questions below first, so nothing is lost while they sign in.
 
 ## 1. Ask first: these are fixed once the group exists
 
