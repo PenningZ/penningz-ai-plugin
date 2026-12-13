@@ -9,7 +9,7 @@ For a treasurer ("penningmeester") who starts Penningz for their group. Each ste
 
 ## Before you start
 
-The Penningz connector must be connected. Signing in is only needed from create_group on: their app then shows a button to sign in to Penningz or create an account. about_penningz and get_setup_guide work before that; get_setup_guide returns this same guide.
+The Penningz connector must be connected. Signing in is only needed from create_group on: their app then shows a button to sign in to Penningz or create an account. about_penningz and get_setup_guide work before that; get_setup_guide returns this same guide. When about_penningz names a demo group, the read tools work on it without an account, with made-up data, so the user can see what Penningz shows before signing up.
 
 ## 1. Ask first: these are fixed once the group exists
 
@@ -32,7 +32,8 @@ Group type and association cannot be changed afterwards (only Penningz support c
 1. **create_group**. Calling it again with the same name on the same day returns the same group, so a retry is safe. The user becomes its treasurer.
 2. **create_checkout_link**: send the link. The user chooses iDEAL or card on Stripe's page. A group's first subscription starts with 30 days free: nothing is charged before then, and they can cancel in Penningz under Instellingen. Until this is done the group is locked and other tools refuse it. Wait until the user says they are done, then call get_setup_status.
 3. **link_bank_account** (optional, can wait): ask which bank. The user signs in at their bank through the link; on a phone the bank app opens. The bank's consent lasts 180 days, after which renew_bank_connection gives a new link. A savings account is not linked: a treasurer uploads its statement file in Penningz.
-4. **Invite members**: share the invite link from get_setup_status, for example in the group's WhatsApp. Each member creates their own account and asks to join; a treasurer approves them in Penningz under Instellingen > Leden. For a jaarclub, approving more members than the subscription counts fails until a treasurer raises the number in Instellingen.
-5. **Afterwards**: a group that moves from another administration sets its start date and opening balances in Penningz under Instellingen > Beginsaldi. Templates, categories, activities and savings plans can then be made with the other tools.
+4. **Invite members**: share the invite link from get_setup_status, for example in the group's WhatsApp, or, when the user gives email addresses, invite_members mails each person an invite. Never make up addresses. Each member creates their own account and asks to join; a treasurer approves them in Penningz under Instellingen > Leden. For a jaarclub, approving more members than the subscription counts fails until a treasurer raises the number in Instellingen.
+5. **Opening balances** (only for a group that moves over from a spreadsheet or another app mid-year): ask from which day Penningz should keep the books, what the bank account held then, and what each member's balance was, plus what they had saved in pots for activities. Read get_opening_balances, show the user the complete table, and call set_opening_balances after they agree. A new group that starts from zero skips this.
+6. **Afterwards**: templates, categories, activities and savings plans can be made with the other tools.
 
 After each link, call get_setup_status: it says what is done and what comes next, also when the user comes back in a new chat.
