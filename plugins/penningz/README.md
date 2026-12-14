@@ -6,14 +6,12 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 
 ## Skills
 
-| Skill | What it does |
-|---|---|
-| `maandafsluiting` | Close the month: divide open transactions, handle claims, check the saldocontrole and write an update for the group |
-| `kosten-verdelen` | Divide one or many bank transactions over members, activities or savings, with templates and a proposal before anything is booked |
-| `declaraties-afhandelen` | Review expense claims against their receipts, then approve or reject them |
-| `saldocontrole-uitleggen` | Explain why the bank and the member balances differ, part by part |
-| `sparen-voor-activiteit` | Run an activity: savings plans, costs, dividing the pot and settling |
-| `overdracht-penningmeester` | A handover document for a new treasurer |
+- **maandafsluiting**: Close the month: divide open transactions, handle claims, check the saldocontrole and write an update for the group.
+- **kosten-verdelen**: Divide one or many bank transactions over members, activities or savings, with templates and a proposal before anything is booked.
+- **declaraties-afhandelen**: Review expense claims against their receipts, then approve or reject them.
+- **saldocontrole-uitleggen**: Explain why the bank and the member balances differ, part by part.
+- **sparen-voor-activiteit**: Run an activity: savings plans, costs, dividing the pot and settling.
+- **overdracht-penningmeester**: A handover document for a new treasurer.
 
 ## Commands
 
@@ -22,7 +20,7 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 
 ## Getting started
 
-You need a Penningz account and a group. Connect the Penningz connector when Claude asks: you sign in with your Penningz account and approve access. Then ask something like "Wat sta ik?" or "Verdeel de boodschappen van deze week over het huis". How to connect other apps is in the README at the root of this repository.
+You need a Penningz account and a group. Connect the Penningz connector when Claude asks: you sign in with your Penningz account and approve access. Then ask something like "Wat sta ik?" or "Verdeel de boodschappen van deze week over het huis". Penningz works in other AI apps too: see https://www.penningz.nl/ai-assistent.
 
 Claude can read your groups. It can only change things (divide transactions, categories, activities, expense claims) when you are a treasurer and your group allows changes through connected apps in its settings. Claude never transfers money and never sees IBANs or e-mail addresses of other members. Every change is logged in Penningz.
 
