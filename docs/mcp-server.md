@@ -13,7 +13,7 @@ The PenningZ MCP server lets an AI assistant read that bookkeeping for the signe
 | Authentication | OAuth 2.1 with PKCE (S256) and dynamic client registration |
 | Protected resource metadata | `https://www.penningz.nl/.well-known/oauth-protected-resource/mcp` |
 | Authorization server | Supabase Auth, discovered from the metadata above |
-| Tools | 41: 15 read, 26 write ([list](#tools)) |
+| Tools | 47: 18 read, 29 write ([list](#tools)) |
 | Cost | Included in every PenningZ subscription. The AI app is the user's own. |
 
 Always use the `www` host. `penningz.nl` redirects to `www.penningz.nl`, and the redirect drops the `Authorization` header.
@@ -22,9 +22,9 @@ Tool names, descriptions and errors are in English. Group data (member names, ca
 
 ## Signing in
 
-1. A request without a token gets `401` with a `WWW-Authenticate` header that points to the protected resource metadata.
+1. Without a token, `initialize`, `tools/list` and three public tools answer: `about_penningz`, `get_setup_guide` and `get_help`. They read no group data. Calling any other tool without a token gets `401` with a `WWW-Authenticate` header that points to the protected resource metadata, so the client signs in at the moment it is needed. ChatGPT gets the same challenge in the tool result (`_meta["mcp/www_authenticate"]`), and every tool lists its `securitySchemes`.
 2. The client registers itself (dynamic client registration) and starts an authorization code flow with PKCE.
-3. The user signs in with their PenningZ account on penningz.nl and approves the client on the consent page. The page shows the client's name, where it sends the user back to, and what the client can and cannot do.
+3. The user signs in with their PenningZ account on penningz.nl, or creates one there, and approves the client on the consent page. The page shows the client's name, where it sends the user back to, and what the client can and cannot do.
 
 The consent page approves only these redirect URIs:
 
@@ -43,8 +43,9 @@ Any other redirect URI is refused. This covers clients that send the user back t
 - **Enforced in the database.** A token from an OAuth client can only read, plus call PenningZ's own write functions. Each of those checks the group's setting and the user's rights again.
 - **Every change is logged** in the group's audit log, and most can be undone in PenningZ. `delete_expense_claim` and `delete_category` are permanent.
 - **No money moves.** PenningZ never makes payments. Transactions come only from the bank, so no tool adds or deletes a transaction.
-- **Never returned:** IBANs, e-mail addresses, user ids and invite codes.
-- **Inactive subscriptions.** A group without an active subscription is still listed by `list_groups`, but other tools refuse it until a treasurer renews.
+- **Never returned:** IBANs, e-mail addresses and user ids. Invite codes only as the invite link `get_setup_status` gives a treasurer, as the app does.
+- **Inactive subscriptions.** A group without an active subscription is still listed by `list_groups`, but other tools refuse it until a treasurer renews. `get_setup_status` and `create_checkout_link` still work on it, since paying is how it unlocks.
+- **New groups.** `create_group` makes a jaarclub, huis or commissie with the user as its treasurer and connected apps on "read and book". No account is made and nothing is paid inside the chat: the subscription and the bank link are links the user completes on Stripe's and the bank's own pages.
 
 ## Conventions
 
@@ -59,6 +60,17 @@ Any other redirect URI is refused. This covers clients that send the user back t
 ## Tools
 
 Read tools have `readOnlyHint: true`. Write tools have `readOnlyHint: false` and `destructiveHint: true`. Toward OpenAI clients, write tools that only add something report `destructiveHint: false`, because their directory defines the hint that way.
+
+### About PenningZ and setting up a group
+
+| Tool | Access | What it does |
+|---|---|---|
+| `about_penningz` | Read, no sign-in | What PenningZ is, who it is for, the plans and prices, the free trial and how to start. |
+| `get_setup_guide` | Read, no sign-in | The steps for setting up a new group through the chat. The skill `groep-opzetten` has the same text. |
+| `create_group` | Write | Creates a jaarclub, huis or commissie with the user as treasurer. A retry with the same name the same day returns the same group. |
+| `create_checkout_link` | Write | A link to Stripe's page that starts the group's subscription, with a free trial for a group's first one. |
+| `link_bank_account` | Write | A link to connect the group's bank account, by bank name. |
+| `get_setup_status` | Read | How far the setup is, the invite link for treasurers, and the next step. |
 
 ### Groups and members
 
@@ -129,7 +141,7 @@ Read tools have `readOnlyHint: true`. Write tools have `readOnlyHint: false` and
 |---|---|---|
 | `list_tally_lists` | Read | A house's tally lists ("turflijsten"). |
 | `renew_bank_connection` | Write | Gives a link to renew an expired or expiring bank connection. |
-| `get_help` | Read | How PenningZ works and where things are in the app, from its knowledge base (Dutch). |
+| `get_help` | Read, no sign-in | How PenningZ works and where things are in the app, from its knowledge base (Dutch). |
 
 Tool names are stable: the skills in this repository call them by name. A renamed or removed tool changes the skills in the same release.
 
