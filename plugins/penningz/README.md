@@ -6,6 +6,7 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 
 ## Skills
 
+- **groep-opzetten**: Set up a new group from the chat: group type, subscription, bank link, inviting members and opening balances.
 - **maandafsluiting**: Close the month: divide open transactions, handle claims, check the saldocontrole and write an update for the group.
 - **kosten-verdelen**: Divide one or many bank transactions over members, activities or savings, with templates and a proposal before anything is booked.
 - **declaraties-afhandelen**: Review expense claims against their receipts, then approve or reject them.
