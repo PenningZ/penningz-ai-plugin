@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "penningz",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Treasurer workflows for Penningz, the shared bookkeeping app for Dutch student groups and clubs: divide costs over members, handle expense claims, explain the saldocontrole and run savings for activities.",
   "author": {
     "name": "Penningz",
