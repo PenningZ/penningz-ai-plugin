@@ -17,7 +17,7 @@ Group type and association cannot be changed afterwards (only Penningz support c
 
 - **Kind of group**
   - **Jaarclub**: a year club within a student association. Pays per member. Ask which association.
-    - At D.S.C. (Delft), association `dsc`: members can also upload the sociëteit's PDF invoices ("facturen"), which Penningz books.
+    - At D.S.C. (Delft), association `dsc`: members can also upload the societeit's PDF invoices ("facturen"), which Penningz books.
     - At Virgiel (Delft), association `virgiel`: the Virgiel borrel account can be linked in Penningz afterwards.
   - **Huis**: a student house. Fixed price. Usually no association. Comes with turflijsten (tally lists for drinks and groceries).
   - **Commissie**: a committee or board, usually within an association. Fixed price.
