@@ -15,7 +15,7 @@ The bank holds the group's money. Members' balances say who owes what. The two d
 
 ## The parts
 
-- **undistributed**: bank transactions not (fully) divided yet. Divide them with the kosten-verdelen skill.
+- **undistributed**: bank transactions not divided yet, or only partly. Divide them with the kosten-verdelen skill.
 - **overDistributed**: transactions divided for more than their amount, or the wrong way round. Check and fix their splits with get_transaction and update_split.
 - **pots**: money on activity and turflijst pots not divided over members yet. Normal while an activity runs; divide it when it is done.
 - **startBalances**: bank balance on the start date minus the members' opening balances. It is 0 when the opening balances match the bank; otherwise fix them in Penningz.
@@ -24,4 +24,4 @@ The bank holds the group's money. Members' balances say who owes what. The two d
 
 ## Tone
 
-Many treasurers took over messy books. Be calm and concrete: "€ 84,20 is nog niet verdeeld, dat zijn 6 transacties. Zal ik een voorstel maken?" Offer to fix the parts you can fix here, and point to the Penningz app for the rest.
+Many treasurers took over messy books. Be calm and concrete: "84,20 euro is nog niet verdeeld, dat zijn 6 transacties. Zal ik een voorstel maken?" Offer to fix the parts you can fix here, and point to the Penningz app for the rest.

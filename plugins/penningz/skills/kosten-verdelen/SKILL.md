@@ -43,4 +43,4 @@ Penningz computes the cents so the shares add up exactly. Never compute or round
 
 ## Answer
 
-Answer in the language of the question, usually Dutch. Amounts in euros with a comma (€ 12,50). A negative member balance means the member owes the group.
+Answer in the language of the question, usually Dutch. Amounts in euros with a comma (12,50 euro). A negative member balance means the member owes the group.
