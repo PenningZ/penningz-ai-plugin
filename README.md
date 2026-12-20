@@ -8,7 +8,7 @@ The official PenningZ plugin for Claude and ChatGPT. [PenningZ](https://www.penn
 
 ## Connect PenningZ
 
-You need a PenningZ account and a group. Sign up at [penningz.nl/registreren](https://www.penningz.nl/registreren). The first 30 days are free.
+You need a PenningZ account and a group. Sign up at [penningz.nl/registreren](https://www.penningz.nl/registreren).
 
 Every client uses the same server URL:
 
@@ -99,7 +99,7 @@ Signing in works when the client's OAuth redirect is a localhost address. Client
 
 ## What your AI can and cannot do
 
-It reads the groups you are a member of. It changes things (divide transactions, categories, activities, expense claims) only when you are a treasurer and your group allows changes through connected apps in its settings. It never transfers money and never sees IBANs or e-mail addresses. Every change is logged in PenningZ. Details: [What a token can reach](docs/mcp-server.md#what-a-token-can-reach).
+It reads the groups you are a member of. It changes things (divide transactions, categories, activities, expense claims) only when you are a treasurer and your group allows changes through connected apps in its settings. It never transfers money or offers a directory of member contact details. Invitations use the addresses you supply. Every change is logged in PenningZ. Details: [What a token can reach](docs/mcp-server.md#what-a-token-can-reach).
 
 ## Layout
 
@@ -124,6 +124,12 @@ claude --plugin-dir ./plugins/penningz      # try it in Claude Code
 ```
 
 Raise `version` in both `plugins/penningz/.claude-plugin/plugin.json` and `chatgpt/plugin.json` on every release; the build script refuses a mismatch. Skills name the server's tools exactly, so a renamed tool needs a skill change in the same release, and an added or renamed tool also updates [docs/mcp-server.md](docs/mcp-server.md).
+
+## Connector compatibility
+
+CI runs `bun test` against the checked-in application tool contract and compares the built ChatGPT ZIP with the shared skills and assets. It needs no production account, network access to the MCP endpoint or access to the private frontend repository.
+
+Before releasing, install the locked dependencies in a sibling `penningz-frontend` checkout at the intended server revision. From this repository run `bun scripts/contract.js` to compare its registered tools with the snapshot. Set `FRONTEND` to override the checkout path. For a deliberate change run `bun scripts/contract.js --write`, review the diff, update this reference and the workflows, then run `bun test`. The snapshot tracks tool names, access, required top-level inputs, field paths and simple enums. Runtime authorization and conditional inputs still require server tests.
 
 ## License
 
