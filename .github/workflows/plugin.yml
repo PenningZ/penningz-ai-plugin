@@ -1,0 +1,21 @@
+name: Plugin
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bash scripts/build-chatgpt.sh
+      - run: bun test
+      - name: Verify packaged skills and assets
+        run: |
+          unzip -q dist/penningz-chatgpt.zip -d "$RUNNER_TEMP/package"
+          diff -r plugins/penningz/skills "$RUNNER_TEMP/package/skills"
+          diff -r chatgpt/assets "$RUNNER_TEMP/package/assets"
+          cmp chatgpt/plugin.json "$RUNNER_TEMP/package/plugin.json"
+          cmp chatgpt/mcp.json "$RUNNER_TEMP/package/mcp.json"

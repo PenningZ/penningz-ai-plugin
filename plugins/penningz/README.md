@@ -6,7 +6,7 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 
 ## Skills
 
-- **groep-opzetten**: Set up a new group from the chat: group type, subscription, bank link, inviting members and opening balances.
+- **groep-opzetten**: Finish setting up an existing group, including bank connection, invitations and opening balances.
 - **maandafsluiting**: Close the month: divide open transactions, handle claims, check the saldocontrole and write an update for the group.
 - **kosten-verdelen**: Divide one or many bank transactions over members, activities or savings, with templates and a proposal before anything is booked.
 - **declaraties-afhandelen**: Review expense claims against their receipts, then approve or reject them.
@@ -21,18 +21,23 @@ This plugin teaches Claude how a treasurer ("penningmeester") works in Penningz.
 
 ## Getting started
 
+Install in Claude Code with this command.
+
+```
+/plugin install penningz --marketplace PenningZ/penningz-ai-plugin
+```
+
 You need a Penningz account and a group. Connect the Penningz connector when Claude asks: you sign in with your Penningz account and approve access. Then ask something like "Wat sta ik?" or "Verdeel de boodschappen van deze week over het huis". Penningz works in other AI apps too: see https://www.penningz.nl/ai-assistent.
 
-Claude can read your groups. It can only change things (divide transactions, categories, activities, expense claims) when you are a treasurer and your group allows changes through connected apps in its settings. Claude never transfers money and never sees IBANs or e-mail addresses of other members. Every change is logged in Penningz.
+Claude can read your groups. It can only change things (divide transactions, categories, activities, expense claims) when you are a treasurer and your group allows changes through connected apps in its settings. Claude never transfers money or offers a directory of member contact details. Invitations use the addresses you supply. Every change is logged in Penningz.
 
 ## What the connector's tools can do
 
-Besides reading, the Penningz connector has tools that change your group's bookkeeping or set up a new group. Claude asks you before each one. The ones that delete, send, pay or change access:
+Besides reading, the Penningz connector has tools that change your group's bookkeeping or finish setting up an existing group. Confirm the proposed action before proceeding.
 
 - **Delete or replace.** `delete_split` removes how a transaction was divided, so its amount is undivided again. `delete_category` deletes a category and `delete_expense_claim` deletes an expense claim that is not approved, with its receipt; these two cannot be undone. `set_opening_balances` replaces a group's opening balances with the table you approve.
 - **Send emails and notifications.** `invite_members` emails an invite to join your group, in your name, to the addresses you give (at most 20 at a time and 50 a day per group). `submit_expense_claim` notifies the other treasurers when a new claim waits for them. `approve_expense_claim` and `reject_expense_claim` notify the member who made the claim. `update_expense_claim` on a rejected claim makes it wait again and notifies the treasurers. Notifications go only to members of your own group, through Penningz.
-- **Pay.** `create_checkout_link` gives you a link to Stripe's checkout page to start your group's Penningz subscription. Claude never pays: you complete the payment on that page yourself, and a group's first subscription starts with a free trial.
-- **Change access.** `create_group` creates a new group with you as its treasurer. `link_bank_account` and `renew_bank_connection` give you a link to connect or renew the group's bank account at your bank; nothing changes until you open that link and approve it at the bank yourself. People you invite only join after a treasurer approves them in Penningz.
+- **Change access.** `link_bank_account` and `renew_bank_connection` give you a link to connect or renew the group's bank account at your bank; complete consent at the bank yourself. People you invite only join after a treasurer approves them in Penningz.
 
 Other write tools divide transactions, set categories, manage activities, savings plans and templates, and approve or undo expense claims; each is booked and logged in Penningz, and most can be undone there. No tool transfers money, adds or deletes bank transactions, or removes members from a group.
 
