@@ -13,7 +13,7 @@ The PenningZ MCP server lets an AI assistant read that bookkeeping for the signe
 | Authentication | OAuth 2.1 with PKCE (S256) and dynamic client registration |
 | Protected resource metadata | `https://www.penningz.nl/.well-known/oauth-protected-resource/mcp` |
 | Authorization server | Supabase Auth, discovered from the metadata above |
-| Tools | 48: 19 read (including 3 public), 29 write ([list](#tools)) |
+| Tools | 51: 20 read (including 3 public), 31 write ([list](#tools)) |
 
 Always use the `www` host. `penningz.nl` redirects to `www.penningz.nl`, and the redirect drops the `Authorization` header.
 
@@ -72,6 +72,9 @@ Read tools have `readOnlyHint: true`. Write tools have `readOnlyHint: false` and
 | `link_bank_account` | Write | A link to connect the group's bank account, by bank name. |
 | `get_setup_status` | Read | How far the setup is, the invite link for treasurers, and the next step. |
 | `invite_members` | Write | Sends invitations to confirmed email addresses and reports delivery failures. |
+| `list_join_requests` | Read | Open requests to join the group, for treasurers. |
+| `approve_join_request` | Write | Lets one confirmed person into the group and emails them. |
+| `reject_join_request` | Write | Refuses one request to join. |
 | `get_opening_balances` | Read | Reads account, member and pot balances at the start of bookkeeping. |
 | `set_opening_balances` | Write | Replaces the opening balance table after confirmation. |
 
